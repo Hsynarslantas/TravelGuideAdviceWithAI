@@ -1,0 +1,24 @@
+﻿@model TravelTripProject.Models.Entities.Blog
+@{
+    ViewBag.Title = "GetBlog";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Blog Güncelleme Sayfası</h2>
+<br />
+@using (Html.BeginForm("UpdateBlog", "Admin", FormMethod.Post))
+{
+    <form class="form-group" method="post">
+        @Html.HiddenFor(x=>x.BlogId)
+        @Html.Label("Title", "Başlık")
+        @Html.TextBoxFor(x => x.Title, new { @class = "form-control" })
+        @Html.Label("Date", "Tarih")
+        @Html.TextBoxFor(x => x.Date, new { @class = "form-control" })
+        @Html.Label("BlogImageUrl", "Fotoğraf")
+        @Html.TextBoxFor(x => x.BlogImageUrl, new { @class = "form-control" })
+        @Html.Label("Description", "Açıklama")
+        @Html.TextBoxFor(x => x.Description, new { @class = "form-control" })
+        <br />
+        <button  class="btn btn-primary">Güncelle</button>
+    </form>
+}

@@ -1,0 +1,76 @@
+﻿@model TravelTripProject.Models.Entities.MultiRestaurant
+@{
+    ViewBag.Title = "Restaurant";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Free Easy-Trip Website Template | Destinations :: w3layouts</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="~/web/css/style.css" type="text/css" media="all" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="~/web/css/slider.css" rel="stylesheet" type="text/css" media="all" />
+</head>
+<body>
+    <div class="content">
+        <div class="wrap">
+            <div class="about">
+                <h3>Restaurant Tavsiyelerimiz</h3>
+                <img src="~/web/images/restaurant.jpg"style="height:400px;width:1100px;" alt="" />
+            </div>
+            <div class="grids">
+                <div class="box1">
+                    @Html.Action("Partial1", "Default")
+                    <div class="desti-middle">
+                        <h4>En Favori Mekanlarım</h4>
+                        <div class="box-left">
+                            @foreach (var item in Model.Value1)
+                            {
+                                <div class="bot-img">
+                                    <img src="@item.ImageUrl" style="height:80px;width:120px;" alt="" />
+                                </div>
+                                <div class="bot-desc">
+                                    <p>@item.Title </p>
+                                </div>
+                                <div class="clear"></div>
+                            }
+                        </div>
+                    </div>
+                    <div class="desti-right">
+                        <h4>Tavsiye Ettiğimiz Restaurantlar</h4>
+                        <p>Popüler oteller, şehir merkezinde veya sahil kenarında konumlanmış, modern konfor ve kaliteli hizmet sunan mekanlardır. Odalar şık ve rahat, restoranlar lezzetli yemekler sunar, spa ve aktivite imkanları tatili keyifli kılar. Misafirler kültürel ve eğlence aktivitelerine kolay ulaşır, erken rezervasyon fırsatları ile tatili ekonomik hale getirir. Bu oteller, hem yerli hem yabancı turistler için güvenli ve unutulmaz bir deneyim sağlar.</p>
+                        <div class="desti-text">
+                            @foreach (var item2 in Model.Value2)
+                            {
+                                <ul class="list1">
+                                    <li><a href="#">@item2.Title</a></li>
+
+                                </ul>
+                            }
+                        </div>
+                        <div class="desti-text">
+                            @foreach (var item3 in Model.Value3)
+                            {
+                                <ul class="list1">
+                                    <li><a href="#">@item3.Title</a></li>
+
+                                </ul>
+                            }
+                        </div>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

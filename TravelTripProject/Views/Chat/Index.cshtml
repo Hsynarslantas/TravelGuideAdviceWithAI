@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container" style="max-width:600px;margin-top:50px;">
+    <h2>🌴 Tatil & Seyahat Rehberi Bot</h2>
+
+    <form method="post" action="/Chat/Ask">
+        <label for="message" class="form-label">Tatil planını yaz 💬</label>
+        <textarea id="message" name="message" class="form-control" placeholder="Örneğin: Ucuz yurtdışı rotası öner..." rows="1" style="height:45px; resize:none; overflow:hidden;"></textarea>
+
+        <button type="submit" class="btn btn-danger mt-2">Gönder</button>
+    </form>
+
+    @if (ViewBag.BotReply != null)
+    {
+        <div class="card mt-4 p-3 bg-light">
+            <strong>Sen:</strong> @ViewBag.UserMessage <br />
+            <strong>Bot:</strong> @ViewBag.BotReply
+        </div>
+    }
+</div>

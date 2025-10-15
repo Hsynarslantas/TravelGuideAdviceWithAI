@@ -1,0 +1,39 @@
+﻿@model TravelTripProject.Models.Entities.ContactPage
+@{
+    ViewBag.Title = "İletişim";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<div class="contact">
+    <div class="wrap">
+        <div class="contact-top">
+            <h3>İletişim Bilgileri</h3>
+            <p>
+                Bizimle iletişime geçmek için aşağıdaki formu kullanabilirsiniz.
+                Sorularınızı, önerilerinizi veya tatil planlarınızı paylaşabilirsiniz.
+                Size en kısa sürede geri dönüş sağlayacağız.
+            </p>
+        </div>
+        <!-- Alt Bilgi Alanı -->
+        <div class="contact-bottom">
+            <div class="contact-left">
+
+                @Html.Action("CreateContact", "Contact")
+                <div class="contact-add">
+                    <h3>Adres:</h3>
+                    @foreach (var item2 in Model.Value2)
+                    {
+                        <p>@item2.AddressOpen</p>
+                        <p>Telefon: @item2.PhoneNumber</p>
+                        <p>Lokasyon: @item2.Location</p>
+                    }
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2927.9011764611814!2d29.004022784813422!3d40.21080799791992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14ca11005c31fd05%3A0xac7946bc184560f0!2sSpor%20Bursa!5e1!3m2!1str!2str!4v1760453425855!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="clear"></div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+﻿@using TravelTripProject.Models.Entities
+@model List<Blog>
+<div class="padding1">
+    <h4>En İyi Yerlerimiz</h4>
+  
+    <div class="box-left">
+        @foreach (var item in Model)
+        {
+        <div class="bot-img">
+            <img src="@item.BlogImageUrl" style="height:80px;width:120px;" alt="" />
+        </div>
+        <div class="bot-desc">
+            <p>@item.Description.Substring(0,75)...</p>
+        </div>
+        <div class="clear"></div>  
+        }
+    </div>
+  @Html.Action("Partial3","Default")
+</div>

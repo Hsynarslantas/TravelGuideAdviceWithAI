@@ -1,0 +1,11 @@
+﻿@model TravelTripProject.Models.Entities.Comment
+<div class="content-form">
+    <h3>Bir Yorum Yapın</h3>
+    <form method="post"> 
+        <input type="hidden" name="BlogId" value="@ViewBag.Id"  required />
+        <input type="text" name="Username" placeholder="Kullanıcı Adınız" required />
+        <input type="text" name="Mail" placeholder="Mail Adresiniz" required />
+        <textarea name="Message" placeholder="Yorumunuz"></textarea>
+        <input type="submit" value="Gönder" />
+    </form>
+</div>

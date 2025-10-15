@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+<div class="wrap" style="margin-top:40px; margin-bottom:40px;">
+    <div class="wrapper">
+        <div class="con-top" style="text-align:center;">
+            <h2 style="color: #a2365a; font-weight: bold;">🤖 Yapay Zekâ Destekli Tatil & Rota Öneri Asistanı</h2>
+            <p style="max-width:700px; margin:0 auto; color:#888;">
+                Yapay zekâ destekli asistanımız sayesinde, seyahat planlarınıza özel rota ve önerileri saniyeler içinde öğrenin!
+                <br />Örneğin: <em>"3 günlük Kapadokya turu planı öner"</em> veya <em>"Ege kıyılarında ekonomik tatil rotası"</em> yazabilirsiniz.
+            </p>
+        </div>
+
+        <div class="contact-form" style="max-width:700px; margin:30px auto; background:#f8f8f8; padding:25px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+            <form method="post" action="/DefaultAI/Ask">
+                <div>
+                    <textarea name="message" placeholder="Tatil planını buraya yaz..." rows="3"
+                              style="width:100%; padding:10px; resize:none; border:1px solid #ccc; border-radius:6px;"></textarea>
+                </div>
+                <div style="text-align:center; margin-top:15px;">
+                    <button type="submit"
+                            style="background: #a2365a; color: white; border: none; padding: 10px 25px; font-size: 16px; border-radius: 8px; cursor: pointer; ">
+                        Öneri Al
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        @if (ViewBag.BotReply != null)
+        {
+            <div style="max-width:700px; margin:20px auto; background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <p><strong style="color:#333;">🧍 Sen:</strong> @ViewBag.UserMessage</p>
+                <hr />
+                <p><strong style="color:lawngreen;">🤖 Yapay Zeka:</strong> @Html.Raw(ViewBag.BotReply.Replace("\n", "<br />"))</p>
+            </div>
+        }
+    </div>
+</div>
+
+

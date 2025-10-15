@@ -1,0 +1,31 @@
+﻿@using TravelTripProject.Models.Entities
+@model List<Blog>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int count = 0;
+}
+<h2>Blog Listesi</h2>
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>#</th>
+        <th>Başlık</th>
+        <th>Fotoğraf</th>
+        <th>Sil</th>
+        <th>Güncelle</th>
+        <th>Detay</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        count++;
+        <tr>
+            <td>@count</td>
+            <td style="font:300">@item.Title</td>
+            <td><img src="@item.BlogImageUrl" style="height:80px;width:120px;" /></td>
+            <td><a href="/Admin/RemoveBlog/@item.BlogId" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Admin/GetBlog/@item.BlogId" class="btn btn-success">Güncelle</a></td>
+            <td><a href="#" class="btn btn-default" style="background-color:turquoise">Detaylar</a></td>
+        </tr>
+    }
+    </table>
+<a href="/Admin/CreateBlog/" class="btn btn-default" style="background-color:gold">Yeni Blog Girişi</a>

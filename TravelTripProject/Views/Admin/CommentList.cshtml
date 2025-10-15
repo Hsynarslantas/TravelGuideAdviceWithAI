@@ -1,0 +1,32 @@
+﻿@using TravelTripProject.Models.Entities
+@model List<Comment>
+@{
+    ViewBag.Title = "CommentList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<h2>Yorum Listesi</h2>
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>#</th>
+        <th>Kullanıcı Adı</th>
+        <th>Mail</th>
+        <th>Yorum</th>
+        <th>Sil</th>
+        <th>Güncelle</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        count++;
+        <tr>
+            <td>@count</td>
+            <td style="font:300">@item.Username</td>
+            <td>@item.Mail</td>
+            <td>@item.Message</td>
+            <td><a href="/Admin/RemoveComment/@item.CommentId" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Admin/GetComment/@item.CommentId" class="btn btn-success">Güncelle</a></td>
+        </tr>
+    }
+</table>
+<a href="/Admin/CreateComment/" class="btn btn-default" style="background-color:gold">Yeni Yorum Girişi</a>

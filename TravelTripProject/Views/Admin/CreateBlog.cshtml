@@ -1,0 +1,20 @@
+﻿@model TravelTripProject.Models.Entities.Blog
+@{
+    ViewBag.Title = "CreateBlog";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Yeni Blog Ekleme</h2>
+<br />
+<form class="form-group" method="post">
+    @Html.Label("Title","Başlık")
+    @Html.TextBoxFor(x => x.Title, new { @class = "form-control" })
+    @Html.Label("Date", "Tarih")
+    @Html.TextBoxFor(x => x.Date, new { @class = "form-control" })
+    @Html.Label("BlogImageUrl", "Fotoğraf")
+    @Html.TextBoxFor(x => x.BlogImageUrl, new { @class = "form-control" })
+    @Html.Label("Description", "Açıklama")
+    @Html.TextBoxFor(x => x.Description, new { @class = "form-control" })
+    <br />
+    <button class="btn btn-primary">Kaydet</button>
+</form>

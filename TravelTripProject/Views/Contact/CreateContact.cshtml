@@ -1,0 +1,18 @@
+﻿@model TravelTripProject.Models.Entities.Comment
+<div class="form">
+    <form class="cmxform" id="contactForm" method="post" asp-action="CreateContact" asp-controller="Contact">
+        <div>
+            <input type="text" name="NameSurname" class="textbox" placeholder="Ad Soyad" required />
+        </div>
+        <div>
+            <input type="text" name="Mail" class="textbox" placeholder="Email" required />
+        </div>
+        <div>
+            <input type="text" name="Subject" class="textbox" placeholder="Konu" required />
+        </div>
+        <div>
+            <p><button type="submit" class="btn btn-primary">Gönder</button></p>
+        </div>
+    </form>
+</div>
+
